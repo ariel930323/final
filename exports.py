@@ -5,9 +5,12 @@ import pandas as pd
 import streamlit as st
 
 
+REPORT_RESULTS_KEY = "report_results_by_page"
+
+
 def begin_results(page):
     """Replace this page's previous snapshot, including when a query returns nothing."""
-    snapshots = st.session_state.setdefault("report_results", {})
+    snapshots = st.session_state.setdefault(REPORT_RESULTS_KEY, {})
     snapshots[page] = {}
     return snapshots[page]
 
@@ -18,8 +21,9 @@ def make_report(sections, file_format, title, settings_title, word_limit):
         with pd.ExcelWriter(output, engine="openpyxl") as writer:
             for name, filters, frame, count in sections:
                 header = [title, name, count, *filters]
-                frame.to_excel(writer, sheet_name=name, startrow=len(header) + 1, index=False)
-                sheet = writer.sheets[name]
+                sheet_name = name.rsplit(" / ", 1)[-1]
+                frame.to_excel(writer, sheet_name=sheet_name, startrow=len(header) + 1, index=False)
+                sheet = writer.sheets[sheet_name]
                 for row, value in enumerate(header, 1):
                     sheet.cell(row, 1, value)
                 sheet.freeze_panes = sheet.cell(len(header) + 3, 1)
@@ -52,7 +56,8 @@ def make_report(sections, file_format, title, settings_title, word_limit):
         with ZipFile(output, "w", ZIP_DEFLATED) as archive:
             notes = []
             for name, filters, frame, count in sections:
-                archive.writestr(name + ".csv", frame.to_csv(index=False).encode("utf-8-sig"))
+                csv_name = name.rsplit(" / ", 1)[-1] + ".csv"
+                archive.writestr(csv_name, frame.to_csv(index=False).encode("utf-8-sig"))
                 notes.append("\n".join([name, count, *filters]))
             archive.writestr(settings_title + ".txt", "\n\n".join(notes).encode("utf-8-sig"))
     return output.getvalue()
