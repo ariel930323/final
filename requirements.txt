@@ -1,0 +1,4 @@
+pandas
+streamlit>=1.68
+openpyxl>=3.1
+python-docx>=1.2
