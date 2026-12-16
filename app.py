@@ -54,6 +54,7 @@ page = st.navigation([
     st.Page("views/patient.py", title="患者資料庫/Patient database"),
     st.Page("views/wards.py", title="病房與菌種分布 / Ward & organisms"),
     st.Page("views/amr.py", title="抗藥性查詢 / AMR explorer"),
+    st.Page("views/cluster.py", title="群聚警示 / Cluster alert"),
     st.Page("views/report.py", title="匯出結果 / Report export"),
 ])
 
