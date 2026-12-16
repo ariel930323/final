@@ -20,8 +20,8 @@ with col2:
 with col3:
     target_locations = st.multiselect(
         "監測地點 / Locations",
-        ["ICU", "IP", "ER", "OP"],
-        default=["ICU", "IP"],
+        ["ICU",  "ER","IP", "OP"],
+        default=["ICU", "ER"],
     )
 
 # 3. 讀取抗藥性培養資料 + 從 isolate_database.csv 接上病房欄位
@@ -80,10 +80,10 @@ for (location, organism), group in data.groupby(["location", "organism"]):
 
 # 7. 顯示結果與匯出報表
 if not alerts:
-    st.info("目前條件下沒有觸發任何群聚警示。 / No cluster alerts triggered under current settings.")
+    st.info("目前條件下沒有觸發任何群聚警示。 No cluster alerts triggered under current settings.")
 else:
     alerts_df = pd.DataFrame(alerts).sort_values("alert_time", ascending=False)
-    st.warning(f"共偵測到 {len(alerts_df):,} 筆群聚警示事件！ / Detected {len(alerts_df):,} cluster alert events!")
+    st.warning(f"共偵測到 {len(alerts_df):,} 筆群聚警示事件！Detected {len(alerts_df):,} cluster alert events!")
 
     st.dataframe(
         alerts_df,
