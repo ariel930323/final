@@ -40,7 +40,8 @@ def overview():
   Filter by hospital location, specimen, and organism to view isolate counts, percentages, and details.
 - **抗藥性查詢/AMR explorer** · 沿用病房與檢體條件，選擇菌種和抗生素，查看 S/I/R 與抗藥率。  
   Carry over hospital location and specimen filters, then select an organism and antibiotic to review S/I/R and resistance percentages.
-- **抗藥性群聚警示/AMR cluster alert** · 監測3 天內同地點、同菌種出現 2 位以上不同病人的 ESBL、MRSA、CRE、CRAB 警示。 / Monitor for ESBL, MRSA, CRE, and CRAB clusters with 2+ unique patients within 3 days."
+- **抗藥性群聚警示/AMR cluster alert** · 監測3 天內同地點、同菌種出現 2 位以上不同病人的 ESBL、MRSA、CRE、CRAB 警示。 
+  Monitor for ESBL, MRSA, CRE, and CRAB clusters with 2+ unique patients within 3 days.
 - **匯出結果/Report export** · 選取最近的查詢結果與篩選條件，下載 Excel、Word 或 CSV 壓縮檔。  
   Download recent results and their filters as Excel, Word, or zipped CSV files.
 """)
